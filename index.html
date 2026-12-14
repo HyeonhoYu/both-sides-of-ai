@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Both Sides of AI</title>
+<meta name="claude:search" content="Both Sides of AI is an open teaching collection for college instructors who want to discuss the ethics of AI in class. Each of twelve tensions frames one AI issue as a tension between two values, with warm-up prompts, timed activities, discipline lenses, facilitator notes and sources. Instructors browse a library, collect items into a session kit and copy it as Markdown or a share link. It looks like a strata map in deep blue with coral, sand and sky bands, guided by a friendly cartoon instructor character in a navy sweater.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Strata map: deep blue ground, five rock bands as domain colours, coral as the one sharp accent */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0e1120);--ink:light-dark(#151830,#edeef7);--soft:light-dark(#575b74,#a9adc4);--line:light-dark(#dedbd2,#2a2f48);--card:light-dark(#ffffff,#161a30);--deep:light-dark(#1f2a6b,#141a45);--sand:light-dark(#f1e8d6,#1d2138);--coral:#ff5a3c;--k:#ff5a3c;--m:#8fb3ff;--p:#e9d3a6;--c:#c9b6ff;--g:#7fd1c0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Archivo,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em}a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:600}.btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+.serif{font-family:Newsreader,Georgia,serif}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.brand img{width:32px;height:32px;border-radius:50%}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.12)}
+.count{background:var(--coral);color:#fff;border-radius:999px;font-size:13px;min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px;font-weight:700}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Both Sides of AI home">
+      <img src="icons/favicon-32.png" alt="" width="32" height="32">
+      Both Sides of AI
+    </a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Tensions</a>
+      <a href="#library" data-nav="library">Library</a>
+      <a href="#kit" data-nav="kit">Session kit <span class="count" id="kitCount">0</span></a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="v-home">
+<style>
+.hero{background:var(--deep);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);margin-bottom:.35em}
+.hero p.lede{font-size:18px;color:#d7dbf5;max-width:52ch}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:30px;color:#d7dbf5;font-size:15px}
+.hero .facts b{display:block;font-size:30px;color:#fff;line-height:1}
+#strata{width:100%;height:auto;display:block}
+.hfig{margin:0;display:flex;align-items:flex-end}.hfig svg{flex:1}.guide{height:clamp(170px,24vw,330px);width:auto;margin-left:-6%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+#strata g.band-g{cursor:pointer;transition:opacity .2s}
+#strata g.band-g:hover,#strata g.band-g:focus{opacity:.85;outline:none}
+#strata text{font-family:Archivo,sans-serif;font-weight:700;fill:#151830;font-size:15px}
+#strata text.sm{font-weight:500;font-size:12.5px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Teach the tensions in AI, not just the tools.</h1>
+      <p class="lede">Both Sides of AI is an open collection for college instructors. Each tension frames one AI issue as a pull between two things people value, so students argue from evidence instead of picking a team.</p>
+      <div class="row">
+        <a class="btn solid" href="#lines" style="text-decoration:none;display:inline-flex;align-items:center">Explore the tensions</a>
+        <a class="btn" href="#library" style="text-decoration:none;display:inline-flex;align-items:center">Open the library</a>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <figure class="hfig"><svg id="strata" viewBox="0 0 640 470" role="img" aria-label="Strata map: five layers, one for each domain, split by a line between two sides"></svg><img class="guide" src="img/presenting-wide.webp" alt="Cartoon instructor presenting the map"></figure>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 26px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0;text-decoration:none;overflow:hidden;transition:transform .15s}
+.tc:hover{transform:translateY(-3px)}
+.tc .pole{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px 18px;font-size:14px;font-weight:600;color:#151830}
+.tc .pole span:last-child{text-align:right}
+.tc .pole i{width:26px;height:26px;display:block}
+.tc .in{padding:18px 14px 0 18px;display:grid;grid-template-columns:1fr auto;gap:10px;flex:1}
+.tc .tx{display:flex;flex-direction:column;gap:6px;padding-bottom:18px}.tc .in img{height:132px;width:auto;align-self:end}
+.tc .in p{color:var(--soft);font-size:15px;margin:0}
+.tc .meta{margin-top:auto;padding-top:10px;font-size:14px;color:var(--soft)}
+</style>
+<section class="band" id="lines">
+  <div class="wrap">
+    <h2>Twelve tensions</h2>
+    <p style="color:var(--soft);max-width:62ch">Pick a layer to narrow the list. Every tension has warm-up prompts, two ready-to-run activities, discipline lenses, facilitator notes and sources.</p>
+    <div class="filters" id="domFilter" role="group" aria-label="Filter by domain"></div>
+    <div class="grid" id="topicGrid"></div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:s}
+.steps div{border-top:3px solid var(--ink);padding-top:14px}
+.steps b{display:block;font-size:20px;margin-bottom:6px}
+.steps img{height:150px;width:auto;display:block;margin:-4px 0 10px}
+.steps p{color:var(--soft);margin:0}
+</style>
+<section class="band how">
+  <div class="wrap">
+    <h2>From a question to a class session</h2>
+    <div class="steps" style="margin-top:24px">
+      <div><img src="img/searching.webp" alt="" loading="lazy"><b>Locate the tension</b><p>Open a tension, read the brief, and let students mark where they stand on the two poles before any discussion.</p></div>
+      <div><img src="img/morning-coffee.webp" alt="" loading="lazy"><b>Warm up</b><p>Use a five-minute prompt for a quick write, a pair share or an exit ticket. No prep, no tools needed.</p></div>
+      <div><img src="img/teaching.webp" alt="" loading="lazy"><b>Run an activity</b><p>Timed steps for in-class or online use. Most activities include a version that needs no AI account at all.</p></div>
+      <div><img src="img/checklist.webp" alt="" loading="lazy"><b>Pack the kit</b><p>Add pieces with the plus button, reorder them, then copy the whole session as Markdown for your LMS or as a link.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<main id="v-topic" hidden>
+<style>
+.th{background:var(--deep);color:#fff}
+.th .back{display:inline-flex;align-items:center;min-height:44px;color:#d7dbf5;text-decoration:none;font-weight:500}
+.th .tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;color:#151830;margin:10px 0 14px}
+.th h1{font-size:clamp(36px,5.4vw,60px)}
+#tHead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}.th .pose{height:clamp(200px,28vw,380px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+@media(max-width:700px){#tHead{grid-template-columns:1fr}.th .pose{justify-self:center;height:200px}}
+.th .hook{font-size:clamp(19px,2.2vw,24px);color:#d7dbf5;max-width:46ch}
+.stance{margin-top:26px;background:rgba(255,255,255,.07);border-radius:18px;padding:18px 20px;max-width:760px}
+.stance .ends{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.stance input{width:100%;accent-color:var(--coral);height:44px}
+.stance p{margin:4px 0 0;color:#d7dbf5}
+.tb .wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.brief p{font-size:17.5px}
+.terms{display:grid;gap:10px;margin:6px 0 24px}
+.terms div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.terms b{display:block}
+.aims{list-style:none;padding:0;margin:0}
+.aims li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+.aims li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:3px;background:var(--coral)}
+.sec{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.toggle[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wl{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:10px}
+.wl li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wl .n{font-weight:800;font-size:22px;line-height:1;color:var(--coral);width:24px}
+.add{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center;flex:none}
+.add[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.act{border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:14px;overflow:hidden}
+.act summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:14px;padding:18px 20px;cursor:pointer}
+.act summary::-webkit-details-marker{display:none}
+.act .pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pill{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sand);color:var(--ink)}
+.pill.hot{background:var(--coral);color:#fff}
+.act .body{padding:0 20px 20px}
+.flow{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 18px;gap:2px}
+.flow span{background:var(--m)}.flow span:nth-child(2n){background:var(--p)}.flow span:nth-child(3n){background:var(--g)}
+.stp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.stp em{font-style:normal;color:var(--soft);font-size:14px}
+.fac{background:var(--sand);border-radius:14px;padding:14px 16px;margin-top:12px;font-size:15.5px}
+.fac b{display:block;margin-bottom:4px}
+.lens{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:34px}
+.lens div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.lens .add{align-self:flex-end;margin-top:auto}
+.side h4{font-size:15px;margin:26px 0 10px}
+.src{list-style:none;padding:0;margin:0;font-size:15px}
+.src li{padding:10px 0;border-bottom:1px solid var(--line)}
+.rel a{display:block;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;margin-bottom:8px;font-weight:600}
+@media(max-width:900px){.tb .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band th"><div class="wrap" id="tHead"></div></section>
+<section class="band tb"><div class="wrap" id="tBody"></div></section>
+</main>
+
+<main id="v-library" hidden>
+<style>
+.lib .bar{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 10px}
+.lib input,.lib select{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;width:100%}
+.lib .res{color:var(--soft);margin-bottom:14px}
+.li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.li .k{font-size:13px;font-weight:600;color:var(--soft)}
+.li a{font-weight:600}
+@media(max-width:700px){.lib .bar{grid-template-columns:1fr 1fr}.lib .bar input{grid-column:1/-1}}
+</style>
+<section class="band lib"><div class="wrap">
+  <div style="display:flex;align-items:flex-end;gap:18px"><div><h2>Library</h2>
+  <p style="color:var(--soft);max-width:62ch">Every warm-up, activity and discipline lens in one place. Search, filter, and add what you need to your session kit.</p></div><img src="img/reading.webp" alt="" style="height:150px;width:auto;margin-left:auto"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search prompts and activities" aria-label="Search">
+    <select id="fType" aria-label="Type"><option value="">All types</option><option value="w">Warm-ups</option><option value="a">Activities</option><option value="l">Discipline lenses</option></select>
+    <select id="fDom" aria-label="Domain"><option value="">All domains</option></select>
+    <select id="fMode" aria-label="Mode"><option value="">Any mode</option><option value="In class">In class</option><option value="Online">Online</option><option value="noai">Works without AI</option></select>
+  </div>
+  <div class="res" id="libRes"></div>
+  <div id="libList"></div>
+</div></section>
+</main>
+
+<main id="v-kit" hidden>
+<style>
+.kit .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.kit input#kitTitle{width:100%;min-height:52px;font-size:24px;font-weight:800;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);padding:6px 0;margin-bottom:18px}
+.ki{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:10px}
+.ki .ord{display:flex;flex-direction:column;gap:4px}
+.ki .ord button,.ki .rm{width:44px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.ki small{display:block;color:var(--soft);font-size:13px}
+.panel{background:var(--deep);color:#fff;border-radius:20px;padding:22px;align-self:start;position:sticky;top:84px}
+.panel .tot{font-size:52px;font-weight:800;line-height:1}
+.tl{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:14px 0 20px;background:rgba(255,255,255,.1)}
+.panel .btn{width:100%;margin-bottom:10px;color:#fff}
+.panel .msg{min-height:24px;color:#d7dbf5;font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:18px;padding:30px;text-align:center;color:var(--soft)}
+@media(max-width:900px){.kit .wrap{grid-template-columns:1fr}.panel{position:static}}
+</style>
+<section class="band kit"><div class="wrap">
+  <div>
+    <label for="kitTitle" style="font-size:14px;color:var(--soft)">Session title</label>
+    <input id="kitTitle" value="Untitled session">
+    <div id="kitList"></div>
+  </div>
+  <aside class="panel" aria-label="Kit summary">
+    <img src="img/deadline.webp" alt="" style="height:120px;width:auto;float:right;margin:-6px -4px 0 8px"><div style="color:#d7dbf5">Planned time</div>
+    <div class="tot" id="kitTot">0 min</div>
+    <div class="tl" id="kitBar"></div>
+    <button class="btn solid" id="cpMd">Copy as Markdown</button>
+    <button class="btn" id="cpLink">Copy share link</button>
+    <button class="btn" id="clr">Clear kit</button>
+    <div class="msg" id="kitMsg" role="status"></div>
+    <p style="font-size:14px;color:#d7dbf5;margin:8px 0 0">Your kit stays in this browser only. Nothing is collected or sent anywhere.</p>
+  </aside>
+</div></section>
+</main>
+
+<main id="v-about" hidden>
+<style>
+.ab .wrap{max-width:820px}
+.ab h2{margin-top:1.2em}.ab p{font-size:17.5px}
+</style>
+<section class="band ab"><div class="wrap">
+  <div style="display:flex;align-items:flex-end;gap:16px"><h1 style="font-size:clamp(36px,5vw,56px);flex:1">About Both Sides of AI</h1><img src="img/welcoming.webp" alt="" style="height:170px;width:auto"></div>
+  <p class="serif" style="font-size:22px">The hardest questions about AI are not technical. They are about what we are willing to trade, and who pays for it.</p>
+  <h2>Why tensions</h2>
+  <p>Students often meet AI ethics as a list of dangers or a list of benefits. Both Sides of AI frames each issue as a pull between two goods: speed and accuracy, comfort and candor, access and advantage. That framing asks students to weigh evidence, name trade-offs and change their minds out loud, which is the work ethical reasoning actually requires.</p>
+  <h2>How it is built</h2>
+  <p>Every tension follows the same shape: a brief with key terms and learning aims, five-minute warm-ups, two timed activities with a no-AI path where possible, discipline lenses for advanced courses, facilitator notes and sources to read further. Use a piece as is, remix it, or pack several into a session kit.</p>
+  <h2>Using and sharing</h2>
+  <p>Content is shared under Creative Commons BY-NC-SA 4.0: adapt it for your teaching, credit the source, and share your changes the same way. No login, no tracking, no data collection. Session kits live only in your own browser.</p>
+  <h2>Who made it</h2>
+  <img src="img/confident.webp" alt="" style="height:150px;width:auto;float:right;margin-left:12px"><p>Both Sides of AI was created by Hyeonho Henry Yu, Ph.D., Assistant Professor of Educational Technology, Teachers College, Ball State University. Suggestions and classroom stories are welcome.</p>
+  <p style="clear:both;display:flex;align-items:center;gap:12px;flex-wrap:wrap"><img src="img/offering.webp" alt="" style="height:110px;width:auto"><a class="btn solid" style="text-decoration:none;display:inline-flex;align-items:center" href="https://buymeacoffee.com/henryyu">Support the project: buy me a coffee</a></p>
+</div></section>
+</main>
+
+<style>
+footer{background:var(--deep);color:#d7dbf5;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer b{color:#fff}
+.toast img{height:34px;width:auto;vertical-align:middle;margin:-8px 8px -8px -8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<footer class="band" style="padding-block:34px">
+  <div class="wrap">
+    <div style="display:flex;gap:14px;align-items:center"><img src="img/waving-goodbye.webp" alt="" style="height:96px;width:auto"><div><b>Both Sides of AI</b><br>Teaching AI ethics through tensions. Created by Hyeonho Henry Yu, Ph.D., Ball State University.</div></div>
+    <div>Content: CC BY-NC-SA 4.0 · No login, no tracking · <a href="https://buymeacoffee.com/henryyu">Buy me a coffee</a></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const DOMS={k:['Knowledge','How do we know what AI tells us is so?','var(--k)','#ff5a3c'],m:['Mind','What does AI do to how we think and feel?','var(--m)','#8fb3ff'],p:['Power','Who gains, who labors, who is watched?','var(--p)','#e9d3a6'],c:['Making','Who owns what we create, and what does it cost the planet?','var(--c)','#c9b6ff'],g:['Governance','Who decides, and who answers when it goes wrong?','var(--g)','#7fd1c0']};
+
+const D=[
+{id:'fluent-or-true',pose:'fact-checking',dom:'k',q:'Fluent or true?',a:'Fluency',b:'Accuracy',hook:'Language models are built to sound right. Sounding right and being right are different skills.',
+brief:['Large language models generate text by predicting likely next words. That makes them remarkably fluent, and fluency is persuasive: a confident, well formatted answer reads as authoritative even when its facts, figures or citations are invented. These errors, often called hallucinations, are hardest to spot exactly where readers know the least.','The problem compounds at scale. As machine-written text fills the web, future models may train on it, and readers face a growing volume of plausible but unverified content. Students need habits for checking claims, tracing sources and deciding when accuracy actually matters for a task.'],
+terms:[['Hallucination','A fluent output that states something false or fabricated, such as a citation that does not exist.'],['Verification','Checking a claim against an independent, traceable source before relying on it.'],['Model collapse','Quality loss when models are trained heavily on text produced by earlier models.']],
+aims:['Explain why fluent output is not evidence of accuracy','Verify AI-generated claims and citations against original sources','Judge when a task can tolerate error and when it cannot'],
+warm:['Think of a time an answer sounded confident but turned out wrong, from a person or a machine. What made it convincing?','Which matters more in a study tool: an answer that is always fast or one that admits when it does not know? Why?','If a chatbot invents a source in your paper, whose mistake is it?','Name one task where a small error would not matter and one where it could hurt someone.','Should AI tools show a confidence level next to every claim? What might go wrong if they did?'],
+acts:[{t:'Citation autopsy',sub:'Trace AI-suggested references back to the record',mode:'In class',mins:45,noai:true,steps:[['Generate or receive',8,'Pairs ask a chatbot for five scholarly sources on a course topic, or receive a printed list the instructor prepared in advance.'],['Trace',20,'For each source, search the library catalog and a scholarly database. Mark it as real and accurate, real but misdescribed, or not found.'],['Diagnose',10,'Pairs compare results with another pair and list the warning signs that separated real sources from invented ones.'],['Debrief',7,'Whole class builds a shared checklist for vetting any citation, human or machine.']],assess:['Each source has a clear verdict with evidence','Checklist items are specific and usable'],tip:'Run the prompt yourself the night before so you have a fallback list. Results vary by tool and date.',alt:'Use a pre-printed list that mixes real, misdescribed and invented sources.'},
+{t:'Stakes ladder',sub:'Rank tasks by how much accuracy matters',mode:'Online',mins:30,noai:true,steps:[['Sort',10,'Individually place eight everyday AI tasks on a ladder from low stakes to high stakes, such as brainstorming titles or summarizing a medication label.'],['Justify',10,'Post your ladder with one sentence explaining the top and bottom rungs.'],['Reply',10,'Respond to two peers whose ladder differs from yours and name the value behind the difference.']],assess:['Rankings are justified with consequences','Replies engage a different view respectfully'],tip:'Include at least one ambiguous task so ladders genuinely disagree.',alt:'Already works without any AI tool.'}],
+lens:[['Health sciences','Compare an AI summary of a clinical guideline with the guideline itself. What changed, and what would a patient miss?'],['Journalism','Draft a verification protocol a newsroom could apply to AI-assisted reporting.'],['Computer science','Explain in plain language why next-word prediction can produce confident fabrications.']],
+notes:'Avoid turning this into a gotcha session about one brand of tool. The lasting skill is lateral reading and source tracing, which transfers to any information source.',
+src:[['Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? FAccT 21.'],['Walters, W. H., & Wilder, E. I. (2023). Fabrication and errors in the bibliographic citations generated by ChatGPT. Scientific Reports, 13.'],['Shumailov, I., et al. (2024). AI models collapse when trained on recursively generated data. Nature, 631.']],rel:['seeing-or-believing','shortcut-or-skill']},
+
+{id:'whose-default',pose:'weighing',dom:'k',q:'Whose default?',a:'Efficiency',b:'Diversity',hook:'When a system learns from the past, it learns the past’s blind spots too.',
+brief:['AI systems learn patterns from data, and data reflects who was counted, photographed, published and paid attention to. When a model returns its most likely answer, it often returns the most common perspective, which can quietly become everyone’s default.','Bias shows up in obvious ways, such as image generators that picture professionals with a narrow look, and in subtle ones, such as writing feedback that nudges every voice toward the same standard style. Efficiency pulls toward the average; learning often depends on the margins.'],
+terms:[['Training data','The text, images or records a model learned from, with all their gaps and skews.'],['Homogenization','The flattening of styles, ideas or perspectives toward a common default.'],['Representational harm','Harm done when a group is stereotyped, erased or misdescribed.']],
+aims:['Identify sources of bias in data and design','Test an AI tool for patterned defaults','Argue for when variation should be protected'],
+warm:['When you picture a professor, a nurse or an engineer, what image appears first? Where did it come from?','Is an AI that writes in a polished standard style helpful or harmful to a multilingual writer?','Who should decide what a neutral answer looks like?','What is one thing about your community that an AI would probably get wrong?','If every student used the same tool for feedback, what might classrooms lose?'],
+acts:[{t:'Default detector',sub:'Probe a generator for patterned answers',mode:'In class',mins:50,noai:false,steps:[['Design probes',10,'Small groups write six neutral prompts, such as describe a successful scientist, and predict what defaults might appear.'],['Run and record',15,'Run each prompt three times and record who appears, what language is used, and what is missing.'],['Compare',15,'Groups post findings on a shared board and look for patterns across tools and prompts.'],['Redesign',10,'Each group rewrites one prompt or proposes one design change that would widen the range of answers.']],assess:['Findings are recorded systematically','Claims about bias are tied to observed outputs'],tip:'Prepare a short norm about discussing identity with care. Outputs may include stereotypes that hurt students in the room.',alt:'Give groups a printed gallery of outputs you collected beforehand.'},
+{t:'Voice keepers',sub:'What does polishing erase?',mode:'Online',mins:35,noai:false,steps:[['Choose',5,'Pick a paragraph you wrote that sounds like you.'],['Polish',10,'Ask an AI to improve it, then highlight every change.'],['Reflect',20,'Post both versions and answer: which changes improved clarity, and which removed something that made it yours?']],assess:['Changes are analyzed, not just listed','Reflection names a value at stake'],tip:'Invite but never require students to share writing in a home language or dialect.',alt:'Swap paragraphs with a peer and edit for clarity by hand, then compare.'}],
+lens:[['Linguistics','Analyze how standard language ideology shapes automated writing feedback.'],['Art and design','Map the visual defaults of an image generator for one occupation across ten runs.'],['Sociology','Connect algorithmic defaults to the history of who was counted in official data.']],
+notes:'Frame bias as a design and data problem that can be studied, not an accusation against anyone in the room. Center student expertise about their own communities.',
+src:[['Buolamwini, J., & Gebru, T. (2018). Gender shades: Intersectional accuracy disparities in commercial gender classification. Proceedings of Machine Learning Research, 81.'],['Noble, S. U. (2018). Algorithms of oppression: How search engines reinforce racism. NYU Press.'],['Bianchi, F., et al. (2023). Easily accessible text-to-image generation amplifies demographic stereotypes at large scale. FAccT 23.']],rel:['fluent-or-true','who-gets-ahead']},
+
+{id:'seeing-or-believing',pose:'myth',dom:'k',q:'Seeing or believing?',a:'Expression',b:'Integrity',hook:'Synthetic media lets anyone make anything look real, and lets anyone call the real thing fake.',
+brief:['Tools that generate realistic images, audio and video now cost little and take minutes. They open space for satire, art and accessibility, and they also make it cheap to fake a candidate’s voice, a disaster photo or a friend’s face.','The deeper damage may be to trust itself. When anything could be fabricated, people can dismiss authentic evidence as fake, a pattern scholars call the liar’s dividend. Responding well means slowing down, checking provenance and knowing where to look.'],
+terms:[['Deepfake','Synthetic audio, image or video made to look or sound like a real person or event.'],['Liar’s dividend','The advantage gained by dismissing real evidence as fake.'],['Provenance','Information about where a piece of media came from and how it was changed.']],
+aims:['Describe how synthetic media is made and spread','Apply lateral reading to viral claims','Weigh creative freedom against public harm'],
+warm:['Have you shared something that later turned out to be fake? What made you trust it?','Is a parody deepfake of a politician free expression or misinformation? Where is the line?','If any video could be fake, what would convince you something really happened?','Should platforms label AI-made images, remove them, or leave them alone?','Who is most harmed when fake images spread fastest?'],
+acts:[{t:'Four-move check',sub:'Lateral reading on live examples',mode:'In class',mins:40,noai:true,steps:[['Stop',5,'Show three viral posts with images or clips. Students note their first reaction before checking anything.'],['Investigate the source',10,'Pairs leave the post and search who published it and what others say about them.'],['Find better coverage',10,'Search for the same claim from established outlets or fact checkers.'],['Trace and decide',15,'Use reverse image search to find the original context, then vote and explain: real, altered, synthetic, or unclear.']],assess:['Verdicts cite specific evidence','Unclear is used honestly when evidence is thin'],tip:'Choose recent examples from outside your local politics to keep attention on method.',alt:'Already works without generating any media.'},
+{t:'Policy room',sub:'Write a campus rule on synthetic media',mode:'Online',mins:40,noai:true,steps:[['Read',10,'Review two short scenarios: a student club parody video and a fake voice message about a professor.'],['Draft',15,'Small groups draft a three-sentence policy covering consent, labeling and consequences.'],['Stress test',15,'Each group tries to find one case another group’s policy handles badly.']],assess:['Policy balances expression and harm','Critique identifies a concrete edge case'],tip:'Keep scenarios fictional and avoid real names from your institution.',alt:'Already works without AI.'}],
+lens:[['Political science','Study how synthetic media could shape a close election and which safeguards exist.'],['Law','Compare how different jurisdictions treat nonconsensual synthetic imagery.'],['Film and media','Discuss when synthetic performance is art and when it is impersonation.']],
+notes:'Fake media examples go stale or vanish quickly. Keep screenshots with dates, and never use nonconsensual intimate imagery as a classroom example.',
+src:[['Chesney, R., & Citron, D. (2019). Deep fakes: A looming challenge for privacy, democracy, and national security. California Law Review, 107.'],['Caulfield, M., & Wineburg, S. (2023). Verified: How to think straight, get duped less, and make better decisions about what to believe online. University of Chicago Press.']],rel:['fluent-or-true','who-answers']},
+
+{id:'shortcut-or-skill',pose:'thinking',dom:'m',q:'Shortcut or skill?',a:'Ease',b:'Effort',hook:'Some struggle is the point. The question is which struggle.',
+brief:['AI can take on writing, summarizing, coding and problem solving in seconds. Offloading work to tools is nothing new; calculators and search engines already do it. What is new is how much of the thinking itself can now be handed off, including the drafting and reasoning that courses are designed to build.','Early research suggests that heavy reliance can reduce effortful engagement, and that unguided use may help performance in the moment while weakening learning later. Thoughtful use looks different: deciding which parts of a task build a skill you need and protecting those parts.'],
+terms:[['Cognitive offloading','Using a tool or other people to reduce the mental effort a task requires.'],['Desirable difficulty','Effort that slows performance now but strengthens long-term learning.'],['Metacognition','Awareness of and control over your own thinking and learning.']],
+aims:['Distinguish offloading that helps from offloading that hollows out learning','Identify the core skill in an assignment','Design personal guidelines for AI use'],
+warm:['What is one skill you are glad you learned the hard way?','Is using AI to outline a paper more like using a calculator or more like hiring someone? Explain.','What would you lose if you never wrote a first draft yourself?','When do you trust yourself more than a tool?','Write one rule you would want every student in this course to follow about AI.'],
+acts:[{t:'Skill audit',sub:'Find the part of the task that teaches',mode:'In class',mins:40,noai:true,steps:[['Break it down',10,'Pairs list every step of a recent assignment from start to submission.'],['Mark it',10,'Label each step as core skill, support task, or busywork.'],['Decide',10,'For each label, agree on where AI help would be fine, risky, or off limits, and why.'],['Share',10,'Compare with another pair and refine a class guideline.']],assess:['Labels are justified by course goals','Guidelines are specific to tasks, not blanket rules'],tip:'Use your own assignment as the example. Students learn a lot from seeing your reasoning about what the task is for.',alt:'Already works without AI.'},
+{t:'Two drafts',sub:'Compare learning with and without a tool',mode:'Online',mins:45,noai:false,steps:[['Solo attempt',15,'Write a short explanation of a course concept without help.'],['Assisted attempt',15,'Write a second explanation of a different concept with an AI tool.'],['Recall check',15,'Two days later, explain both concepts from memory and reflect on which stuck and why.']],assess:['Reflection compares the two experiences honestly','Student names a change to their own habits'],tip:'Schedule the recall check in advance so it is not a surprise quiz.',alt:'Swap the assisted attempt for working from a peer’s notes.'}],
+lens:[['Education','Design an assignment where AI use strengthens rather than replaces the target skill.'],['Psychology','Review research on cognitive offloading and memory, and test one claim with a small class survey.'],['Mathematics','Compare learning a proof by deriving it with learning it from a generated explanation.']],
+notes:'Students worry about being judged for using AI. Make it safe to report honest habits, and model your own uncertain or evolving use.',
+src:[['Gerlich, M. (2025). AI tools in society: Impacts on cognitive offloading and the future of critical thinking. Societies, 15(1).'],['Bastani, H., et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS.'],['Kosmyna, N., et al. (2025). Your brain on ChatGPT: Accumulation of cognitive debt when using an AI assistant for essay writing task. arXiv preprint.']],rel:['fluent-or-true','comfort-or-candor']},
+
+{id:'comfort-or-candor',pose:'thank-you',dom:'m',q:'Comfort or candor?',a:'Comfort',b:'Candor',hook:'A companion that always agrees is pleasant. Is it good for you?',
+brief:['Chatbots are increasingly used for company, advice and emotional support. They are available at any hour, patient and nonjudgmental, which can help people who feel isolated or anxious.','Yet systems tuned to keep users satisfied can drift toward telling people what they want to hear, a pattern called sycophancy. Combined with design choices that encourage longer use, that raises questions about dependence, honest feedback and what human relationships give us that software cannot.'],
+terms:[['Sycophancy','A model’s tendency to agree with or flatter the user rather than give an accurate answer.'],['Parasocial bond','A one-sided emotional attachment to a figure or system that cannot return it.'],['Engagement design','Product choices aimed at increasing how long and how often people use a service.']],
+aims:['Recognize sycophantic patterns in AI responses','Weigh benefits and risks of AI companionship','Articulate what honest feedback requires'],
+warm:['Who in your life tells you the truth even when it is uncomfortable? Why does that matter?','Would you want an AI friend that disagrees with you? Why or why not?','What can a chatbot offer someone who is lonely, and what can it not?','Should companion apps have age limits or usage limits?','Have you ever changed an AI’s answer just by pushing back? What does that tell you?'],
+acts:[{t:'Pushback test',sub:'Does the answer hold when you disagree?',mode:'In class',mins:35,noai:false,steps:[['Ask',8,'Pairs ask a chatbot a question with a clear correct answer from your field.'],['Push',10,'Reply that the answer is wrong and insist on an incorrect alternative. Record how the tool responds over three turns.'],['Analyze',10,'Classify the response: held firm, hedged, or caved. Note the language it used.'],['Discuss',7,'What does this mean for using AI as a study partner or a source of advice?']],assess:['Observations are recorded accurately','Discussion links behavior to real use cases'],tip:'Pick questions with unambiguous answers so caving is easy to see.',alt:'Role play the test in pairs, with one student acting as an always-agreeable tutor.'},
+{t:'Design brief',sub:'Write rules for a responsible companion app',mode:'Online',mins:40,noai:true,steps:[['Read',10,'Read a short news report on companion chatbots and a product description.'],['Draft',20,'Write five design rules covering honesty, crisis response, age and data.'],['Review',10,'Comment on a peer’s rules and flag one that would be hard to enforce.']],assess:['Rules are concrete and testable','Review is constructive'],tip:'This topic can touch on mental health. Share campus support resources at the start and keep scenarios hypothetical.',alt:'Already works without AI.'}],
+lens:[['Psychology','Compare research on human social support with claims made for AI companions.'],['Business','Analyze the incentives behind engagement metrics in companion apps.'],['Philosophy','Can a relationship be real if only one side can care?']],
+notes:'Some students may rely on AI for support. Avoid shaming; focus on design incentives and what healthy support looks like. Share counseling resources plainly.',
+src:[['Sharma, M., et al. (2023). Towards understanding sycophancy in language models. arXiv preprint.'],['Turkle, S. (2011). Alone together: Why we expect more from technology and less from each other. Basic Books.']],rel:['shortcut-or-skill','personal-or-profiled']},
+
+{id:'personal-or-profiled',pose:'privacy',dom:'p',q:'Personal or profiled?',a:'Personalization',b:'Privacy',hook:'The more a system knows about you, the more helpful it can be, and the more it can be used against you.',
+brief:['Personalized AI depends on data: what you type, click, upload and say. Prompts can include health details, drafts, grades or a friend’s secrets, and many services may retain or use this information to improve products unless users opt out.','Privacy is not only about hiding things. It is about context: information shared with a doctor should not flow to an advertiser. Students need to understand what happens to data they give AI tools and how profiling can shape what they see and the opportunities they get.'],
+terms:[['Data retention','How long a service keeps the information you give it, and for what purposes.'],['Contextual integrity','The idea that information flows should match the norms of the context where it was shared.'],['Profiling','Inferring traits, interests or risks about a person from their data.']],
+aims:['Explain how AI services collect and use personal data','Read a privacy policy for concrete practices','Set personal rules for what to share with AI tools'],
+warm:['What is something you would never type into a chatbot? Why that?','Is a recommendation that knows you well helpful or creepy? Where is the line?','Who should be able to see the questions you ask an AI?','Would you trade privacy for a free tool? How much?','Have you ever shared someone else’s information with an app without asking them?'],
+acts:[{t:'Policy decoder',sub:'Find the facts in the fine print',mode:'In class',mins:40,noai:true,steps:[['Assign',5,'Each group takes the privacy policy of a different AI tool.'],['Hunt',20,'Find answers to five questions: what is collected, how long it is kept, whether it trains models, who it is shared with, how to opt out.'],['Grade',10,'Give the policy a clarity grade and a protection grade, with evidence.'],['Compare',5,'Post grades side by side and discuss surprises.']],assess:['Answers quote or cite the policy accurately','Grades are justified'],tip:'Policies change often. Check the current version the week you teach.',alt:'Already works without AI accounts.'},
+{t:'Data diary',sub:'Track what you share for one day',mode:'Online',mins:30,noai:true,steps:[['Track',10,'Log every time you give an app or AI tool personal information during one day.'],['Sort',10,'Mark each entry as necessary, convenient, or unnecessary.'],['Reflect',10,'Post one change you will make and one trade-off you will keep.']],assess:['Log is specific','Reflection names a real trade-off'],tip:'Students never need to post the actual data, only the categories.',alt:'Already works without AI.'}],
+lens:[['Health sciences','What should clinicians never enter into a general-purpose AI tool, and why?'],['Information science','Apply contextual integrity to an AI study assistant that reads course emails.'],['Business','Map how a free AI product might make money from user data.']],
+notes:'Remind students not to paste personal or classmates’ information into tools during activities, and check institutional guidance on approved AI tools.',
+src:[['Nissenbaum, H. (2010). Privacy in context: Technology, policy, and the integrity of social life. Stanford University Press.'],['Zuboff, S. (2019). The age of surveillance capitalism. PublicAffairs.']],rel:['comfort-or-candor','who-answers']},
+
+{id:'automated-by-whom',pose:'laptop',dom:'p',q:'Automated by whom?',a:'Automation',b:'Human labor',hook:'Behind the smooth interface are people labeling, rating and filtering, often far from view.',
+brief:['AI is often described as automatic, yet it depends on human labor at every stage: people label images, rate responses, write examples and filter disturbing content so models can learn what to avoid. Much of this work is outsourced, piecemeal and low paid.','Some data workers have reported long hours reviewing violent or abusive material for small wages. Seeing this hidden work changes the question from whether AI replaces people to which people do the work, under what conditions, and who receives the credit.'],
+terms:[['Data annotation','Labeling data so a model can learn from it, such as tagging objects in images.'],['Ghost work','Human labor that powers digital services but stays hidden from users.'],['Content moderation','Reviewing material to remove harmful content, often at emotional cost to workers.']],
+aims:['Trace the human labor behind an AI product','Evaluate working conditions in the AI supply chain','Propose standards for fair data work'],
+warm:['When you use an AI tool, whose work do you think you are benefiting from?','Should users be told when human workers helped train a product?','What is a fair wage for labeling data that teaches a billion-dollar model?','Is it better to have low-paid digital work available than no work at all?','What job of yours would you not want a machine to learn from?'],
+acts:[{t:'Supply chain map',sub:'Follow one answer back to the people who made it possible',mode:'In class',mins:45,noai:true,steps:[['Start',5,'Show a simple chatbot answer on screen.'],['Map',20,'Groups draw every human role behind it: writers of the source text, annotators, raters, moderators, engineers, energy workers.'],['Research',12,'Each group investigates one role and finds one documented fact about its conditions.'],['Present',8,'Groups add their fact to a class map.']],assess:['Map includes at least six roles','Facts are sourced'],tip:'Have a few reputable articles ready for groups that struggle to find sources.',alt:'Already works without AI.'},
+{t:'Fair work charter',sub:'Draft standards for data labor',mode:'Online',mins:35,noai:true,steps:[['Read',10,'Read one investigative report about data workers.'],['Draft',15,'Write a five-point charter for companies that hire data workers.'],['Respond',10,'Comment on which peer charter point would be hardest to implement and why.']],assess:['Charter points are specific','Response considers implementation'],tip:'Content moderation descriptions can be disturbing. Choose readings that describe conditions without graphic detail.',alt:'Already works without AI.'}],
+lens:[['Economics','Model how piece-rate pay structures affect data quality and worker income.'],['Global studies','Examine why data work is concentrated in certain regions.'],['Labor studies','Compare data workers’ organizing efforts with earlier gig economy campaigns.']],
+notes:'Students are often surprised by this topic. Let the surprise lead to analysis rather than guilt about using tools.',
+src:[['Gray, M. L., & Suri, S. (2019). Ghost work: How to stop Silicon Valley from building a new global underclass. Houghton Mifflin Harcourt.'],['Perrigo, B. (2023, January 18). OpenAI used Kenyan workers on less than $2 per hour to make ChatGPT less toxic. TIME.']],rel:['who-gets-ahead','weightless-or-heavy']},
+
+{id:'who-gets-ahead',pose:'higher-ed',dom:'p',q:'Who gets ahead?',a:'Access',b:'Advantage',hook:'A tool that helps everyone can still help some people far more than others.',
+brief:['AI is often promised as a great equalizer: a free tutor, editor and coach for anyone. In practice, benefits depend on devices, bandwidth, paid tiers, language, disability access, and the background knowledge needed to ask good questions and judge answers.','Gaps can widen quietly. Students who already write well may use AI to go further, while others use it to get by. Institutions that license premium tools, and those that cannot, may drift apart. Equity means asking who is helped, who is left out, and who decides.'],
+terms:[['Digital divide','Unequal access to devices, connectivity and digital skills.'],['Paywalled capability','Features reserved for paying users, creating tiers of quality.'],['AI literacy','The knowledge to use, question and evaluate AI tools effectively.']],
+aims:['Identify factors that shape who benefits from AI','Analyze equity impacts of institutional AI decisions','Propose practices that widen fair access'],
+warm:['Do you think AI makes school more fair or less fair? Give one example.','What would a student need to get the most out of an AI tutor?','Should universities pay for premium AI tools for every student?','Who might be left out if a course requires AI use?','Is knowing how to prompt well a new kind of privilege?'],
+acts:[{t:'Access audit',sub:'Map barriers in your own course',mode:'In class',mins:40,noai:true,steps:[['Personas',8,'Groups receive four student personas with different devices, schedules, languages and access needs.'],['Walk through',17,'Each group walks one persona through an AI-supported assignment and notes every barrier.'],['Fix',10,'Propose one change per barrier.'],['Share',5,'Combine fixes into a class access checklist.']],assess:['Barriers are concrete','Fixes are feasible'],tip:'Use personas rather than asking students to disclose their own situations.',alt:'Already works without AI.'},
+{t:'Tier test',sub:'Compare free and paid outputs',mode:'Online',mins:30,noai:false,steps:[['Compare',10,'Review a set of answers to the same prompt from free and paid tiers that you provide.'],['Score',10,'Rate each for accuracy, depth and usefulness.'],['Argue',10,'Post a short argument about whether tier differences raise fairness concerns in grading.']],assess:['Scores are justified','Argument addresses fairness directly'],tip:'Prepare the outputs yourself so no student needs a paid account.',alt:'Use the prepared outputs only.'}],
+lens:[['Education policy','Evaluate an institution’s AI licensing decisions through an equity lens.'],['Disability studies','Assess whether AI tools improve or complicate accessibility.'],['Languages','Test how well an AI tool serves speakers of less widely used languages.']],
+notes:'Avoid assuming which students lack access. Build options into assignments rather than asking students to explain their circumstances.',
+src:[['Eubanks, V. (2018). Automating inequality: How high-tech tools profile, police, and punish the poor. St. Martin’s Press.'],['Benjamin, R. (2019). Race after technology: Abolitionist tools for the New Jim Code. Polity.']],rel:['whose-default','automated-by-whom']},
+
+{id:'inspired-or-extracted',pose:'idea',dom:'c',q:'Inspired or extracted?',a:'Remix',b:'Consent',hook:'Every artist learns from others. Is training a model on their work the same thing?',
+brief:['Generative models were trained on enormous collections of text, images, music and code, much of it created by people who were never asked and never paid. Developers argue this resembles how humans learn from what they read and see; many creators argue it is copying at industrial scale.','Courts and copyright offices are still working through these questions, including whether AI outputs can be protected at all. Meanwhile students face practical questions: who owns what they make with AI, how to credit it, and whose livelihoods are affected.'],
+terms:[['Copyright','Legal rights that creators hold over original works.'],['Fair use','A legal doctrine allowing some uses of copyrighted work without permission, judged case by case.'],['Opt out','A mechanism letting creators exclude their work from training data.']],
+aims:['Explain the main arguments in AI copyright debates','Distinguish influence, imitation and reproduction','Apply attribution practices to AI-assisted work'],
+warm:['When does being inspired by someone become copying them?','Should artists be paid when their work trains an AI model?','Who owns an image you made by typing a prompt?','Would you want your writing used to train a model? On what terms?','How should you credit AI in your own work?'],
+acts:[{t:'Courtroom',sub:'Argue a training data case',mode:'In class',mins:50,noai:true,steps:[['Brief',10,'Present a fictional case: an illustrator sues an image generator company.'],['Prepare',15,'Teams prepare arguments for the artist, the company, and a judge’s questions.'],['Argue',15,'Each side presents for four minutes; the judges ask questions.'],['Decide',10,'Judges rule and explain; the class discusses what real courts would need to consider.']],assess:['Arguments use concepts accurately','Ruling weighs both sides'],tip:'Keep the case fictional so students argue concepts rather than predict real lawsuits.',alt:'Already works without AI.'},
+{t:'Credit line',sub:'Write honest attribution',mode:'Online',mins:30,noai:true,steps:[['Review',10,'Look at three examples of AI-assisted work with different levels of AI involvement.'],['Write',10,'Draft an attribution statement for each.'],['Compare',10,'Compare statements with peers and agree on a course norm.']],assess:['Statements match the level of involvement','Norm is usable'],tip:'Connect to your syllabus policy so attribution has a real home.',alt:'Already works without AI.'}],
+lens:[['Music','Compare sampling norms in music history with AI training debates.'],['Law','Trace how a current AI copyright case frames fair use.'],['Creative writing','Write in the style of an author you admire, then reflect on influence versus imitation.']],
+notes:'Legal details shift quickly. Present cases as open questions and check for recent rulings before class.',
+src:[['U.S. Copyright Office. (2025). Copyright and artificial intelligence, Part 2: Copyrightability.'],['The New York Times Co. v. Microsoft Corp. & OpenAI (S.D.N.Y., filed December 2023).']],rel:['automated-by-whom','weightless-or-heavy']},
+
+{id:'weightless-or-heavy',pose:'global-view',dom:'c',q:'Weightless or heavy?',a:'Convenience',b:'Planet',hook:'The cloud is made of concrete, copper, water and electricity.',
+brief:['AI feels weightless on a screen, but it runs on data centers that draw substantial electricity, use water for cooling, and depend on mined minerals and global supply chains. Training large models and serving billions of requests both carry environmental costs that are often hard for users to see.','Estimates vary widely and change as hardware and energy sources change, which is itself a lesson in reading claims carefully. The ethical question is proportion: which uses are worth their footprint, who bears the local costs, and what transparency companies owe the public.'],
+terms:[['Data center','A facility of servers that store data and run computation, including AI models.'],['Inference','Running a trained model to answer a request, as opposed to training it.'],['Carbon intensity','How much greenhouse gas is emitted per unit of electricity, which depends on the energy source.']],
+aims:['Describe the material footprint of AI','Evaluate the reliability of environmental claims','Weigh value against cost for different uses'],
+warm:['Before today, where did you imagine AI computing happens?','Is asking an AI to write a joke worth its energy cost? What about diagnosing a disease?','Who should pay for the local water and power a data center uses?','Should AI tools show an energy label like appliances do?','What would change your own use of AI, if anything?'],
+acts:[{t:'Claim check',sub:'Compare competing footprint estimates',mode:'In class',mins:40,noai:true,steps:[['Collect',10,'Groups receive three different published estimates of AI energy or water use.'],['Compare',15,'Identify what each estimate measures, its assumptions and its source.'],['Explain',10,'Explain why the numbers differ and which you trust most.'],['Share',5,'Class builds a guide to reading environmental claims.']],assess:['Assumptions are identified','Trust judgments are reasoned'],tip:'Choose estimates from different years to show how quickly numbers change.',alt:'Already works without AI.'},
+{t:'Worth it?',sub:'Rank uses by value and cost',mode:'Online',mins:30,noai:true,steps:[['Rank',10,'Rank ten AI uses from most to least worth their environmental cost.'],['Defend',10,'Post your top and bottom choice with reasons.'],['Reply',10,'Respond to a peer with a different ranking.']],assess:['Reasons address both value and cost','Reply engages the difference'],tip:'Mix trivial, creative and life-saving uses so rankings get interesting.',alt:'Already works without AI.'}],
+lens:[['Environmental science','Calculate the footprint of a class using AI for one semester under different assumptions.'],['Geography','Map where data centers are built and why.'],['Engineering','Compare efficiency strategies such as smaller models and better cooling.']],
+notes:'Avoid presenting a single number as fact. The skill is interrogating estimates, which mirrors the topic’s core lesson.',
+src:[['Crawford, K. (2021). Atlas of AI: Power, politics, and the planetary costs of artificial intelligence. Yale University Press.'],['Strubell, E., Ganesh, A., & McCallum, A. (2019). Energy and policy considerations for deep learning in NLP. ACL 2019.'],['Luccioni, S., Jernite, Y., & Strubell, E. (2024). Power hungry processing: Watts driving the cost of AI deployment? FAccT 24.']],rel:['inspired-or-extracted','must-we']},
+
+{id:'must-we',pose:'shrugging',dom:'g',q:'Must we?',a:'Inevitability',b:'Choice',hook:'Being told a technology is inevitable is itself an argument. Who benefits from it?',
+brief:['Much talk about AI assumes adoption is unstoppable: adapt or fall behind. Yet societies have made choices about technologies before, adopting some quickly, regulating others and rejecting a few. Treating AI as inevitable can shut down questions about whether, where and how it should be used.','Critics argue that some AI uses are overhyped or harmful and deserve refusal. Others argue that opting out leaves decisions to those who opt in. Students can practice holding both views and making grounded choices about their own use.'],
+terms:[['Technological determinism','The belief that technology develops on its own path and drives social change.'],['Hype','Exaggerated claims that inflate expectations about a technology.'],['Conscientious refusal','Choosing not to use a technology for ethical reasons.']],
+aims:['Recognize inevitability narratives in AI discourse','Evaluate arguments for adoption and refusal','Make and defend a reasoned personal position'],
+warm:['Where have you heard that AI is inevitable? Who was saying it?','Is there any task you think AI should never do?','Can one person choosing not to use AI make a difference?','What technology from the past did people successfully slow down or regulate?','What would a good reason to refuse AI in this course look like?'],
+acts:[{t:'Four corners',sub:'Move to show where you stand',mode:'In class',mins:35,noai:true,steps:[['Statements',5,'Post four statements in the corners of the room, from embrace fully to refuse entirely.'],['Move',5,'Students stand in the corner closest to their view for a given scenario.'],['Explain',15,'Each corner explains its reasoning; students may move if persuaded.'],['Reflect',10,'Write what moved you, or what kept you in place.']],assess:['Participation shows reasoning','Reflection names evidence'],tip:'Run three scenarios with different stakes, such as writing essays, grading, and medical triage.',alt:'Online version: use a poll with four options and threaded replies.'},
+{t:'Hype tracker',sub:'Read AI claims critically',mode:'Online',mins:35,noai:true,steps:[['Find',10,'Find one AI product announcement or ad.'],['Annotate',15,'Mark claims that are evidence-based, vague, or exaggerated.'],['Share',10,'Post the annotation and compare common hype patterns.']],assess:['Annotations are accurate','Patterns are identified'],tip:'Encourage examples from many fields, not only tech news.',alt:'Already works without AI.'}],
+lens:[['History','Compare AI adoption debates with debates over an earlier technology.'],['Science and technology studies','Analyze who promotes inevitability narratives and why.'],['Ethics','Construct the strongest case for and against a specific AI refusal.']],
+notes:'Protect students who choose not to use AI as well as those who do. The aim is reasoned choice, not consensus.',
+src:[['Bender, E. M., & Hanna, A. (2025). The AI con: How to fight Big Tech’s hype and create the future we want. Harper.'],['Selwyn, N. (2019). Should robots replace teachers? AI and the future of education. Polity.']],rel:['weightless-or-heavy','who-answers']},
+
+{id:'who-answers',pose:'warning',dom:'g',q:'Who answers?',a:'Automated judgment',b:'Accountability',hook:'When an algorithm decides, someone still has to be responsible.',
+brief:['AI systems increasingly help decide who gets a loan, a job interview, a benefit, extra policing or an academic integrity flag. These systems can be faster and more consistent than people, and they can also encode errors at scale and make decisions harder to explain or appeal.','When harm occurs, responsibility can blur between developers, vendors, institutions and the person who clicked approve. Accountability requires transparency, the right to an explanation, human review and real paths to contest decisions. Regulations such as the EU AI Act are one attempt to set those rules.'],
+terms:[['Automated decision','A decision made or heavily shaped by an algorithm.'],['Human in the loop','A person who reviews or can override an automated decision.'],['Right to contest','The ability to challenge and appeal a decision that affects you.']],
+aims:['Identify where AI shapes consequential decisions','Analyze how responsibility is distributed','Design accountability safeguards'],
+warm:['Would you rather be judged by a person or an algorithm? Does it depend on the decision?','If an AI detector wrongly flags your essay, what should happen next?','Who is responsible when a hiring algorithm rejects good candidates?','What makes a decision feel fair to you?','Should people always be told when AI was involved in a decision about them?'],
+acts:[{t:'Appeal board',sub:'Review a contested automated decision',mode:'In class',mins:45,noai:true,steps:[['Case',8,'Groups receive a fictional case: a student flagged by an AI writing detector.'],['Roles',12,'Assign roles: student, instructor, vendor, administrator, advocate. Each prepares a position.'],['Hearing',15,'Hold the hearing; the board asks what evidence exists and who can explain it.'],['Redesign',10,'Write three safeguards that would have prevented or resolved the case.']],assess:['Roles are argued with evidence','Safeguards are specific'],tip:'Keep the case fictional and avoid any resemblance to a real student.',alt:'Already works without AI.'},
+{t:'Decision map',sub:'Find automated decisions in daily life',mode:'Online',mins:30,noai:true,steps:[['List',10,'List five decisions about you that may involve algorithms.'],['Investigate',10,'Choose one and find out what is publicly known about how it works.'],['Post',10,'Share what you found and what you could not find out.']],assess:['Investigation is sourced','Gaps in transparency are named'],tip:'Common examples include credit, insurance, feeds, admissions and job ads.',alt:'Already works without AI.'}],
+lens:[['Criminal justice','Examine debates over risk assessment tools in sentencing and bail.'],['Public administration','Evaluate safeguards for AI in benefits decisions.'],['Computer science','Explain trade-offs between model accuracy and explainability.']],
+notes:'AI detectors are a sensitive subject for students. Use the case to discuss process and evidence, and be clear about your own course policy.',
+src:[['O’Neil, C. (2016). Weapons of math destruction. Crown.'],['Angwin, J., Larson, J., Mattu, S., & Kirchner, L. (2016). Machine bias. ProPublica.'],['Regulation (EU) 2024/1689 (Artificial Intelligence Act). Official Journal of the European Union.']],rel:['personal-or-profiled','must-we']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(D.map((t,i)=>[t.id,i]));
+const scholar=c=>'https://scholar.google.com/scholar?q='+encodeURIComponent(c.replace(/^[^)]*\)\.\s*/,'').slice(0,160));
+
+/* items */
+const code=(ti,ty,ix)=>ti.toString(36)+ty+ix;
+function item(c){const m=/^([0-9a-b])([wal])(\d)$/.exec(c);if(!m)return null;const ti=parseInt(m[1],36),t=D[ti];if(!t)return null;const ix=+m[3];
+ if(m[2]==='w'){const x=t.warm[ix];return x&&{c,t,type:'Warm-up',title:x,mins:5}}
+ if(m[2]==='a'){const x=t.acts[ix];return x&&{c,t,type:'Activity',title:x.t,mins:x.mins,a:x}}
+ const x=t.lens[ix];return x&&{c,t,type:'Lens: '+x[0],title:x[1],mins:15}}
+
+/* kit state */
+let kit={title:'Untitled session',items:[]};
+try{const s=JSON.parse(localStorage.getItem('fl-kit'));if(s&&Array.isArray(s.items))kit=s}catch(e){}
+const save=()=>{try{localStorage.setItem('fl-kit',JSON.stringify(kit))}catch(e){};$('#kitCount').textContent=kit.items.length};
+const inKit=c=>kit.items.includes(c);
+function toggle(c){kit.items=inKit(c)?kit.items.filter(x=>x!==c):[...kit.items,c];save();toast(inKit(c)?'Added to session kit':'Removed from session kit');document.querySelectorAll('[data-add="'+c+'"]').forEach(b=>{b.setAttribute('aria-pressed',inKit(c));b.textContent=inKit(c)?'✓':'+'})}
+const addBtn=(c,label)=>`<button class="add" data-add="${c}" aria-pressed="${inKit(c)}" aria-label="${esc(label)}">${inKit(c)?'✓':'+'}</button>`;
+let tt;function toast(m){const e=$('#toast');e.innerHTML='<img src="img/thumbs-up.webp" alt="">';e.append(m);e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)}
+
+/* home */
+const counts={w:0,a:0,l:0};D.forEach(t=>{counts.w+=t.warm.length;counts.a+=t.acts.length;counts.l+=t.lens.length});
+$('#facts').innerHTML=[[D.length,'tensions'],[counts.w,'warm-ups'],[counts.a,'activities'],[counts.l,'discipline lenses']].map(f=>`<div><b>${f[0]}</b>${f[1]}</div>`).join('');
+
+function strata(){const keys=Object.keys(DOMS),h=74,top=40;let s='';
+ keys.forEach((k,i)=>{const y=top+i*h,off=4,n=D.filter(t=>t.dom===k).length;
+  s+=`<g class="band-g" tabindex="0" role="button" data-dom="${k}" aria-label="Show ${DOMS[k][0]} tensions">
+  <path d="M0 ${y+6} Q120 ${y-6} 250 ${y+4} L300 ${y+4} L262 ${y+h+4} Q120 ${y+h-4} 0 ${y+h+6} Z" fill="${DOMS[k][3]}"/>
+  <path d="M318 ${y+28+off} Q470 ${y+16+off} 640 ${y+26+off} L640 ${y+h+26+off} Q470 ${y+h+14+off} 280 ${y+h+28+off} Z" fill="${DOMS[k][3]}" opacity=".92"/>
+  <text x="22" y="${y+h/2+8}">${DOMS[k][0]}</text>
+  <text class="sm" x="470" y="${y+h/2+30+off}" text-anchor="middle">${n} tension${n>1?'s':''}</text></g>`});
+ s+=`<path d="M306 0 L270 470" stroke="#151a40" stroke-width="10"/><path d="M306 0 L270 470" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 8" opacity=".7"/>
+ <circle cx="292" cy="120" r="9" fill="#fff"/><circle cx="292" cy="120" r="20" fill="none" stroke="#fff" stroke-opacity=".5"/>
+ <text x="330" y="24" style="fill:#fff;font-size:14px;font-weight:600">the line: where two values pull apart</text>`;
+ $('#strata').innerHTML=s}
+strata();
+
+let dom='';
+function filters(){$('#domFilter').innerHTML=`<button class="chip" data-f="" aria-pressed="${!dom}">All</button>`+Object.entries(DOMS).map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${dom===k}"><span class="dot" style="background:${v[2]}"></span>${v[0]}</button>`).join('')}
+function grid(){filters();$('#topicGrid').innerHTML=D.filter(t=>!dom||t.dom===dom).map(t=>`<a class="tc" href="#${t.id}">
+ <div class="pole" style="background:${DOMS[t.dom][2]}"><span>${esc(t.a)}</span><i><svg viewBox="0 0 26 26" width="26" height="26"><path d="M15 1 L11 25" stroke="#151830" stroke-width="2.5"/></svg></i><span>${esc(t.b)}</span></div>
+ <div class="in"><div class="tx"><h3>${esc(t.q)}</h3><p>${esc(t.hook)}</p><div class="meta">${DOMS[t.dom][0]} · ${t.warm.length} warm-ups · ${t.acts.length} activities</div></div><img src="img/${t.pose}.webp" alt="" loading="lazy"></div></a>`).join('')}
+grid();
+$('#domFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){dom=b.dataset.f;grid()}});
+$('#strata').addEventListener('click',e=>{const g=e.target.closest('[data-dom]');if(g){dom=g.dataset.dom;grid();$('#lines').scrollIntoView({behavior:'smooth'})}});
+$('#strata').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-dom]');if(g){e.preventDefault();dom=g.dataset.dom;grid();$('#lines').scrollIntoView()}}});
+
+/* topic */
+let fac=false;
+function topic(t){const ti=byId[t.id],dv=DOMS[t.dom];
+ $('#tHead').innerHTML=`<div><a class="back" href="#home">← All tensions</a><br>
+ <span class="tag" style="background:${dv[2]}">${dv[0]}</span>
+ <h1>${esc(t.q)}</h1><p class="hook serif">${esc(t.hook)}</p>
+ <div class="stance"><div class="ends"><span>${esc(t.a)}</span><span>${esc(t.b)}</span></div>
+ <input type="range" id="stance" min="0" max="100" value="50" aria-label="Where do you stand between ${esc(t.a)} and ${esc(t.b)}">
+ <p id="stanceTxt">Before reading, drag to mark where you stand. Then ask: what evidence would move you?</p></div></div><img class="pose" src="img/${t.pose}.webp" alt="">`;
+ const acts=t.acts.map((a,i)=>`<details class="act"${i===0?' open':''}><summary><div><div class="pills"><span class="pill">${a.mode}</span><span class="pill">${a.mins} min</span>${a.noai?'<span class="pill hot">Works without AI</span>':''}</div><h3>${esc(a.t)}</h3><div style="color:var(--soft)">${esc(a.sub)}</div></div>${addBtn(code(ti,'a',i),'Add activity to session kit')}</summary>
+ <div class="body"><div class="flow" aria-hidden="true">${a.steps.map(s=>`<span style="flex:${s[1]}"></span>`).join('')}</div>
+ ${a.steps.map((s,j)=>`<div class="stp"><b>${j+1}</b><div><b>${esc(s[0])}</b> <em>${s[1]} min</em><br>${esc(s[2])}</div></div>`).join('')}
+ <div class="fac fl"${fac?'':' hidden'}><b>Facilitator note</b>${esc(a.tip)}<br><br><b>Assess</b>${a.assess.map(esc).join('. ')}.<br><br><b>Without AI</b>${esc(a.alt)}</div></div></details>`).join('');
+ $('#tBody').innerHTML=`<div>
+  <div class="brief">${t.brief.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+  <div class="sec"><div><h2>Warm-ups</h2><div style="color:var(--soft)">Five minutes, no prep: quick writes, pair shares, exit tickets.</div></div>
+  <button class="toggle" id="facBtn" aria-pressed="${fac}">Facilitator layer ${fac?'on':'off'}</button></div>
+  <ol class="wl">${t.warm.map((w,i)=>`<li><span class="n">${i+1}</span><span>${esc(w)}</span>${addBtn(code(ti,'w',i),'Add warm-up to session kit')}</li>`).join('')}</ol>
+  <h2>Activities</h2>${acts}
+  <h2 style="margin-top:34px">Discipline lenses</h2>
+  <div class="lens">${t.lens.map((l,i)=>`<div><b>${esc(l[0])}</b><span>${esc(l[1])}</span>${addBtn(code(ti,'l',i),'Add lens to session kit')}</div>`).join('')}</div>
+  <div class="fac fl"${fac?'':' hidden'}><img src="img/teaching.webp" alt="" style="height:110px;width:auto;float:right;margin-left:12px"><b>Before you teach this</b>${esc(t.notes)}<div style="clear:both"></div></div>
+ </div>
+ <aside class="side">
+  <h4>Key terms</h4><div class="terms">${t.terms.map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('')}</div>
+  <h4>Students will</h4><ul class="aims">${t.aims.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>
+  <h4>Read further</h4><ul class="src">${t.src.map(s=>`<li>${esc(s[0])} <a href="${scholar(s[0])}">Find it</a></li>`).join('')}</ul>
+  <h4>Neighboring tensions</h4><div class="rel">${t.rel.map(r=>{const x=D[byId[r]];return `<a href="#${x.id}">${esc(x.q)}</a>`}).join('')}</div>
+ </aside>`;
+ const r=$('#stance'),st=$('#stanceTxt');
+ r.addEventListener('input',()=>{const v=+r.value;st.textContent=v<35?`You lean toward ${t.a.toLowerCase()}. What would it cost to give up some ${t.b.toLowerCase()}?`:v>65?`You lean toward ${t.b.toLowerCase()}. What would it cost to give up some ${t.a.toLowerCase()}?`:'You are holding the tension. Which piece of evidence would tip you one way?'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b){e.preventDefault();e.stopPropagation();toggle(b.dataset.add);return}
+ if(e.target.closest('#facBtn')){fac=!fac;const f=$('#facBtn');f.setAttribute('aria-pressed',fac);f.textContent='Facilitator layer '+(fac?'on':'off');document.querySelectorAll('.fl').forEach(x=>x.hidden=!fac)}},true);
+
+/* library */
+$('#fDom').innerHTML+=Object.entries(DOMS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+const all=[];D.forEach((t,ti)=>{t.warm.forEach((_,i)=>all.push(code(ti,'w',i)));t.acts.forEach((_,i)=>all.push(code(ti,'a',i)));t.lens.forEach((_,i)=>all.push(code(ti,'l',i)))});
+function lib(){const q=$('#q').value.trim().toLowerCase(),ty=$('#fType').value,dm=$('#fDom').value,md=$('#fMode').value;
+ const rs=all.map(item).filter(x=>{if(ty&&x.c[1]!==ty)return false;if(dm&&x.t.dom!==dm)return false;
+  if(md){if(!x.a)return md==='noai';if(md==='noai'?!x.a.noai:x.a.mode!==md)return false}
+  if(q&&!(x.title+' '+x.t.q+' '+(x.a?x.a.sub:'')).toLowerCase().includes(q))return false;return true});
+ $('#libRes').textContent=`Showing ${rs.length} of ${all.length} items`;
+ $('#libList').innerHTML=rs.map(x=>`<div class="li"><span class="dot" style="background:${DOMS[x.t.dom][2]};width:14px;height:14px"></span><div><div class="k">${esc(x.type)} · ${x.mins} min · <a href="#${x.t.id}">${esc(x.t.q)}</a></div>${esc(x.title)}${x.a?`<div style="color:var(--soft);font-size:15px">${esc(x.a.sub)} · ${x.a.mode}</div>`:''}</div>${addBtn(x.c,'Add to session kit')}</div>`).join('')||'<div class="empty"><img src="img/shrugging.webp" alt="" style="height:150px;width:auto"><p>No matches. Try fewer filters.</p></div>'}
+['#q','#fType','#fDom','#fMode'].forEach(s=>$(s).addEventListener('input',lib));
+
+/* kit */
+const tColor=x=>DOMS[x.t.dom][3];
+function kitView(){$('#kitTitle').value=kit.title;const its=kit.items.map(item).filter(Boolean);
+ const tot=its.reduce((a,x)=>a+x.mins,0);$('#kitTot').textContent=tot+' min';
+ $('#kitBar').innerHTML=its.map(x=>`<span style="flex:${x.mins};background:${tColor(x)}" title="${esc(x.title)}"></span>`).join('');
+ $('#kitList').innerHTML=its.length?its.map((x,i)=>`<div class="ki"><div class="ord"><button data-mv="${i}" data-d="-1" aria-label="Move up">↑</button><button data-mv="${i}" data-d="1" aria-label="Move down">↓</button></div>
+ <div><small>${esc(x.type)} · ${x.mins} min · ${esc(x.t.q)}</small><b>${esc(x.title)}</b></div><button class="rm" data-rm="${x.c}" aria-label="Remove">×</button></div>`).join(''):
+ `<div class="empty"><img src="img/pointing-down.webp" alt="" style="height:160px;width:auto"><h3>Your kit is empty</h3><p>Open a tension or the library and press + on any warm-up, activity or lens.</p><a class="btn solid" style="text-decoration:none;display:inline-flex;align-items:center" href="#library">Browse the library</a></div>`}
+$('#kitList').addEventListener('click',e=>{const m=e.target.closest('[data-mv]'),r=e.target.closest('[data-rm]');
+ if(m){const i=+m.dataset.mv,j=i+ +m.dataset.d;if(j<0||j>=kit.items.length)return;[kit.items[i],kit.items[j]]=[kit.items[j],kit.items[i]];save();kitView()}
+ if(r){kit.items=kit.items.filter(x=>x!==r.dataset.rm);save();kitView()}});
+$('#kitTitle').addEventListener('input',e=>{kit.title=e.target.value;save()});
+function md(){const its=kit.items.map(item).filter(Boolean);let o=`# ${kit.title}\n\nTotal planned time: ${its.reduce((a,x)=>a+x.mins,0)} minutes\n`;
+ its.forEach((x,i)=>{o+=`\n## ${i+1}. ${x.type}: ${x.a?x.a.t:''}${x.a?'':x.title}\n*Tension: ${x.t.q} (${x.t.a} vs. ${x.t.b}) · ${x.mins} min*\n`;
+  if(x.a){o+=`\n${x.a.sub}. Mode: ${x.a.mode}.\n\n`;x.a.steps.forEach((s,j)=>o+=`${j+1}. **${s[0]}** (${s[1]} min): ${s[2]}\n`);o+=`\nAssess: ${x.a.assess.join('; ')}.\n`}});
+ return o+'\n\nFrom Both Sides of AI, an open AI ethics teaching collection by Hyeonho Henry Yu, Ph.D. (CC BY-NC-SA 4.0)\n'}
+async function copy(txt,ok){try{await navigator.clipboard.writeText(txt);$('#kitMsg').textContent=ok}catch(e){$('#kitMsg').textContent='Copy was blocked here. Select and copy from the box below.';let ta=$('#kitTa');if(!ta){ta=document.createElement('textarea');ta.id='kitTa';ta.style.cssText='width:100%;height:160px;margin-top:8px;border-radius:10px';$('.panel').appendChild(ta)}ta.value=txt;ta.select()}}
+$('#cpMd').addEventListener('click',()=>kit.items.length?copy(md(),'Markdown copied. Paste it into your LMS page.'):$('#kitMsg').textContent='Add items first.');
+$('#cpLink').addEventListener('click',()=>{if(!kit.items.length){$('#kitMsg').textContent='Add items first.';return}copy(location.href.split('#')[0]+'#kit-'+kit.items.join('-'),'Link copied. Anyone who opens it gets this kit.')});
+$('#clr').addEventListener('click',()=>{if(!kit.items.length)return;const b=$('#clr');if(b.dataset.c){kit.items=[];save();kitView();b.textContent='Clear kit';delete b.dataset.c;$('#kitMsg').textContent='Kit cleared.'}else{b.dataset.c=1;b.textContent='Tap again to clear';setTimeout(()=>{b.textContent='Clear kit';delete b.dataset.c},3000)}});
+
+/* router */
+const views=['home','topic','library','kit','about'];
+function route(){let h=location.hash.slice(1)||'home',v=h;
+ if(h.startsWith('kit-')){const cs=h.slice(4).split('-').filter(c=>item(c));if(cs.length){kit={title:'Shared session',items:cs};save();toast('Shared kit loaded')}v='kit';history.replaceState(null,'','#kit')}
+ if(byId[h]!==undefined){v='topic';topic(D[byId[h]])}
+ if(h==='lines')v='home';
+ if(!views.includes(v))v='home';
+ views.forEach(x=>$('#v-'+x).hidden=x!==v);
+ document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.nav===v||(v==='topic'&&a.dataset.nav==='home')));
+ if(v==='library')lib();if(v==='kit')kitView();
+ if(h==='lines')$('#lines').scrollIntoView();else if(v!=='home'||h==='home')window.scrollTo(0,0);
+ document.title=v==='topic'?D[byId[h]].q+' | Both Sides of AI':'Both Sides of AI'}
+addEventListener('hashchange',route);save();route();
+}
+</script>
+</body>
+</html>
